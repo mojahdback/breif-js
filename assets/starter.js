@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ------------------------------------
     // --- GLOBAL VARIABLES ---
+      
     // ------------------------------------
     
     /** @type {Array} All job listings loaded from data.json */
@@ -109,6 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await fetch('./assets/data/data.json');
             if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
             allJobs = await response.json();
+            console.log(allJobs)
             saveAllJobs();
         } catch (error) {
             console.error("Error loading data.json:", error);
@@ -124,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // TODO: Implement localStorage save functionality
     };
 
+
     // ------------------------------------
     // --- FORM VALIDATION ---
     // ------------------------------------
@@ -138,7 +141,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // TODO: Implement error display logic
         // 1. Add error class to input
         // 2. Find error span element
-        // 3. Display error message
+        // 3. Display error 
+        
+        
     };
 
     /**
@@ -548,8 +553,23 @@ document.addEventListener('DOMContentLoaded', () => {
         // 2. Combine profile skills and manual filters
         // 3. Filter jobs by tags and search term
         // 4. Update all UI components
-    };
 
+        loadAllJobs();
+        searchInput.addEventListener("input", (e) => {
+        const input = e.target.value;
+        // console.log(input);
+
+        const fitred = allJobs.filter((f) => 
+            
+            f.company.toLowerCase().includes(input.toLowerCase()) ||
+            f.position.toLowerCase().includes(input.toLowerCase()) ||
+            f.skills.some(skil => skil.toLowerCase().includes(input.toLowerCase())
+            )
+        )
+        renderJobs(fitred);
+    })
+     
+};
     // ------------------------------------
     // --- EVENT HANDLERS ---
     // ------------------------------------

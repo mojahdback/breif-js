@@ -32,23 +32,25 @@ L’utilisateur peut ajouter, modifier, supprimer et rechercher des offres, les 
 
 📁 jobboard/
 │
-├── index.html # Page principale
+├── index.html             
 │
 ├── 📂 assets/
-│ ├── styles.css # Feuille de style principale
-│ └── starter.js
-│
+│   ├── styles.css        
+│   └── starter.js
+
 ├── 📂 data/
-│ └── data.json # Données des offres d’emploi
+│   └── offers.json         
 │
 ├── 📂 js/
-│ ├── main.js # Point d’entrée de l’application
-│ ├── formValidation.js # Validation des formulaires
-│ ├── searchFilter.js # Recherche et filtres
-│ ├── crudOperations.js # Ajout, modification, suppression
-│ ├── favorites.js # Gestion des favoris
-│ ├── profile.js # Gestion du profil utilisateur
-│ 
+│   ├── main.js             
+│   ├── formValidation.js    
+│   ├── searchFilter.js       
+│   ├── crudOperations.js             
+│   ├── favorites                       
+│   ├── profile.js            
+│            
 │
 └── README.md
+
+
 
